@@ -211,3 +211,9 @@
   .s9-study .s9-video-row .s9-btn{margin-top:0;}
   .s9-study .s9-folder{grid-template-columns:1fr;}
 }
+
+/* 정비사례 분류 고르기 (2026-12-19) */
+.s9-study .s9-cats{display:grid;gap:10px;margin-top:8px;}
+.s9-study .s9-cat-sys{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;}
+.s9-study .s9-cat-sys-name{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.s9-study .s9-cat-code{font-family:var(--mono);font-size:11px;color:var(--ink2);margin-left:4px;}
