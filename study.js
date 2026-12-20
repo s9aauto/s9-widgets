@@ -530,17 +530,26 @@ async function openAdmin(){
   var ses = await sb.auth.getSession();
   var session = ses && ses.data ? ses.data.session : null;
   if (session) { S.admin = session.user; await renderAdmin(); }
-  else { $('#s9st-admin-login').hidden = false; $('#s9st-admin-panel').hidden = true; }
+  else { showAdminLogin(S.adminExpired ? '저장돼 있던 로그인이 끝났어요. 관리자 이메일과 비밀번호로 다시 로그인해 주세요.' : ''); }
 }
+function showAdminLogin(msg){
+  $('#s9st-admin-login').hidden = false; $('#s9st-admin-panel').hidden = true;
+  var n = document.querySelector('#s9st-admin-login .s9-note');
+  if (n) { n.textContent = msg || 'Supabase 프로젝트에 등록된 관리자 계정으로 로그인합니다.'; n.style.color = msg ? '#b42318' : ''; }
+}
+/* 저장된 로그인이 끝나면(다른 곳에서 로그아웃 등) 안내와 함께 로그인 창을 다시 보여 줌 */
+try { sb.auth.onAuthStateChange(function(ev){ if (ev === 'SIGNED_OUT' && !S.adminLeaving) { S.adminExpired = true; S.admin = null; } }); } catch(e){}
 async function adminLogin(email, pw){
   if (!email || !pw) { showToast('이메일과 비밀번호를 입력해 주세요', true); return; }
   var res = await sb.auth.signInWithPassword({ email:email, password:pw });
-  if (res.error) { showToast('로그인 실패: ' + res.error.message, true); return; }
-  S.admin = res.data.user; $('#s9st-ad-pw').value = '';
+  if (res.error) { showToast(/invalid login/i.test(res.error.message) ? '로그인 실패: 이메일 또는 비밀번호가 맞지 않습니다' : '로그인 실패: ' + res.error.message, true); return; }
+  S.admin = res.data.user; S.adminExpired = false; $('#s9st-ad-pw').value = '';
   await renderAdmin();
 }
 async function adminLogout(){
-  await sb.auth.signOut(); S.admin = null;
+  S.adminLeaving = true;
+  try { await sb.auth.signOut({ scope:'local' }); } finally { S.adminLeaving = false; }   /* 이 페이지만 로그아웃 — 다른 S9 페이지 로그인은 그대로 */
+  S.admin = null; S.adminExpired = false;
   $('#s9st-admin-login').hidden = false; $('#s9st-admin-panel').hidden = true;
   showToast('로그아웃했습니다');
 }
@@ -551,6 +560,10 @@ async function renderAdmin(){
 }
 async function loadAdminLessons(){
   var res = await fetchLessons(true);
+  if (res.error && /jwt|token/i.test(res.error.message)) {
+    S.adminLeaving = true; try { await sb.auth.signOut({ scope:'local' }); } catch(e){} S.adminLeaving = false;
+    S.admin = null; S.adminLessons = []; showAdminLogin('로그인이 만료됐어요. 다시 로그인해 주세요.'); return;
+  }
   if (res.error) { showToast('강의 목록 오류: ' + res.error.message, true); S.adminLessons = []; return; }
   S.adminLessons = res.data || [];
 }
