@@ -959,9 +959,12 @@ $('#s9st-members-refresh').addEventListener('click', renderMembers);
 (async function init(){
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem(LS_MEMBER) || 'null'); } catch(e){}
+  /* 주소 끝에 #admin 을 붙이면 바로 관리자 화면 (예: s9a.co.kr/s9study#admin) */
+  if (/^#admin/i.test(location.hash)) { S.booted = true; await openAdmin(); return; }
   if (saved && saved.name && saved.p4) { try { if (await enter(saved.name, saved.p4, true)) return; } catch(e){} }
   show('enter');
 })();
+window.addEventListener('hashchange', function(){ if (/^#admin/i.test(location.hash)) openAdmin(); });
 }
 
 function ensureSupabase(cb){
