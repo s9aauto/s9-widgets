@@ -33,3 +33,6 @@ push 후 브라우저에서 한 번씩 열기:
 
 ## 데이터
 Supabase S9comms — `training_lessons`(수업) · `member_training`(학습 기록) · `training_submit()`(채점 RPC). 정답(answer_key)은 참가자 키로 읽을 수 없음.
+
+## 로더와 .app (2026-12-21)
+`study.js`·`main-course.js` 는 바뀌지 않는 로더입니다. 실제 화면은 `study.app.js`·`study.app.css`, `main-course.app.js`·`main-course.app.css` 이고, 로더가 10분마다 바뀌는 주소로 불러옵니다. 고칠 때는 .app 파일을 고치고 그 파일만 퍼지하세요. `study.css`·`main-course.css` 는 예전 위젯 줄 호환용으로 남겨 둔 것이라 고치지 않습니다.
