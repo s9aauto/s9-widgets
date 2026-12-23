@@ -74,6 +74,8 @@
 .s9-study .s9-toc-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:14px 16px;}
 .s9-study .s9-toc-row:disabled{cursor:default;}
 .s9-study .s9-toc-name{font-weight:700;font-size:15px;white-space:nowrap;}
+.s9-study .s9-toc-en{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);white-space:nowrap;}
+@media (max-width:640px){.s9-study .s9-toc-en{display:none;}}
 .s9-study .s9-toc-subs{flex:1;min-width:0;font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .s9-study .s9-toc-cnt{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--gold2);background:var(--gold-soft);border-radius:999px;padding:3px 9px;flex:none;}
 .s9-study .s9-toc-sys.is-empty .s9-toc-cnt{background:var(--bg);color:var(--ink2);}

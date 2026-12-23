@@ -36,3 +36,6 @@ Supabase S9comms — `training_lessons`(수업) · `member_training`(학습 기�
 
 ## 로더와 .app (2026-12-21)
 `study.js`·`main-course.js` 는 바뀌지 않는 로더입니다. 실제 화면은 `study.app.js`·`study.app.css`, `main-course.app.js`·`main-course.app.css` 이고, 로더가 10분마다 바뀌는 주소로 불러옵니다. 고칠 때는 .app 파일을 고치고 그 파일만 퍼지하세요. `study.css`·`main-course.css` 는 예전 위젯 줄 호환용으로 남겨 둔 것이라 고치지 않습니다.
+
+## 다이어그램 폴더 (2026-12-23)
+나침반의 파트 › 계통(대주제) › 세부(소주제) 폴더는 사이트 '증상 및 고장코드' 4분야 다이어그램과 같은 분류표 `s9aauto/s9a` `data/categories.json` 을 화면이 뜰 때 읽어서 만듭니다 (정비사례 분류와 같은 표). 분류가 바뀌면 그 파일만 고치면 되고, 못 읽을 때는 `study.app.js` 안의 복사본(FOLDERS_FALLBACK)을 씁니다. 공통(G) 폴더만 위젯 안에 따로 있습니다.
